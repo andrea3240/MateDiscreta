@@ -1,0 +1,181 @@
+/* =========================================================
+   PALETTE DEL VAULT — colori poco saturi, caldi, niente blu.
+   Definita su body: vale in tutte le note, non solo negli esercizi.
+   ========================================================= */
+body {
+  --mv-salvia-rgb:     125, 143, 116;  /* #7d8f74  idea chiave (colore principale) */
+  --mv-terracotta-rgb: 176, 122,  99;  /* #b07a63  */
+  --mv-ocra-rgb:       179, 155,  95;  /* #b39b5f  */
+  --mv-malva-rgb:      154, 130, 149;  /* #9a8295  */
+  --mv-tortora-rgb:    140, 133, 121;  /* #8c8579  grigio caldo */
+}
+.theme-light {
+  --mv-idea-testo: #4f5d49;            /* salvia scuro, leggibile su chiaro */
+  --mv-idea-sfondo: rgba(125, 143, 116, 0.13);
+}
+.theme-dark {
+  --mv-idea-testo: #c3cfbb;            /* salvia chiaro, leggibile su scuro */
+  --mv-idea-sfondo: rgba(125, 143, 116, 0.18);
+}
+
+/* =========================================================
+   Note di esercizi  —  si attiva con  cssclasses: [esercizio]
+   Titoli piccoli e centrati, sostanza grande ed evidente.
+   Funziona in Lettura e in Anteprima dal vivo.
+   ========================================================= */
+
+/* ---------- Titoli: piccoli, centrati, discreti ---------- */
+.esercizio {
+  --h1-size: 1.05em;
+  --h2-size: 0.98em;
+  --h3-size: 0.88em;
+  --h4-size: 0.82em;
+  --h1-weight: 700;
+  --h2-weight: 650;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h1-color: var(--text-muted);
+  --h2-color: var(--text-accent);
+  --h3-color: var(--text-muted);
+  --h4-color: var(--text-faint);
+  --h1-variant: small-caps;
+  --h3-variant: small-caps;
+  --h1-letter-spacing: 0.06em;
+  --h3-letter-spacing: 0.08em;
+}
+
+.esercizio h1, .esercizio h2, .esercizio h3, .esercizio h4,
+.esercizio .cm-line.HyperMD-header {
+  text-align: center;
+}
+
+.esercizio h1, .esercizio .HyperMD-header-1 {
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 0.3em;
+  margin-top: 2.2em;
+}
+
+.esercizio h2, .esercizio .HyperMD-header-2 {
+  margin-top: 2.5em;
+}
+
+/* ---------- Callout SOSTANZA: prima l'idea, poi i conti, poi la legenda ---------- */
+.callout[data-callout="sostanza"] {
+  --callout-color: var(--mv-salvia-rgb);
+  --callout-icon: lucide-lightbulb;
+  text-align: center;
+  font-size: 1.12em;
+  border: 2px solid rgba(var(--callout-color), 0.5);
+  border-radius: 12px;
+  padding: 1em 1.4em;
+  margin: 1.4em auto;
+  box-shadow: 0 2px 10px rgba(var(--callout-color), 0.15);
+}
+.callout[data-callout="sostanza"] > .callout-title {
+  justify-content: center;
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+/* l'idea chiave: la prima cosa che si vede */
+.callout[data-callout="sostanza"] > .callout-content > p:first-child {
+  font-size: 1.3em;
+  font-weight: 650;
+  line-height: 1.45;
+  color: var(--mv-idea-testo);
+  background: var(--mv-idea-sfondo);
+  border: 1px solid rgba(var(--mv-salvia-rgb), 0.35);
+  border-radius: 10px;
+  padding: 0.55em 0.9em;
+  margin: 0.2em 0 0.9em;
+}
+/* i conti */
+.callout[data-callout="sostanza"] .callout-content mjx-container[display="true"],
+.callout[data-callout="sostanza"] .callout-content .math-block {
+  font-size: 1.4em;
+  margin: 0.3em 0;
+}
+.callout[data-callout="sostanza"] .callout-content p {
+  margin: 0.4em 0;
+}
+
+/* ---------- Callout LEGENDA (dentro Sostanza) ---------- */
+.callout[data-callout="legenda"] {
+  --callout-color: var(--color-base-50-rgb, 128, 128, 128);
+  --callout-icon: lucide-key-round;
+  text-align: left;
+  font-size: 0.92em;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  margin: 0.6em auto 0.9em;
+  max-width: 46em;
+}
+.callout[data-callout="legenda"] .callout-title {
+  justify-content: center;
+  font-size: 0.85em;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.callout[data-callout="legenda"] table {
+  width: 100%;
+  margin: 0;
+}
+.callout[data-callout="legenda"] td:first-child {
+  font-size: 1.25em;
+  white-space: nowrap;
+  text-align: center;
+  width: 6.5em;
+}
+.callout[data-callout="legenda"] th:first-child { width: 6.5em; }
+.callout[data-callout="legenda"] td mjx-container { font-size: 1em; }
+
+/* ---------- Callout PANORAMICA: riepilogo in testa alla nota ---------- */
+.callout[data-callout="panoramica"] {
+  --callout-color: var(--color-purple-rgb);
+  --callout-icon: lucide-layout-list;
+  border-radius: 12px;
+  font-size: 1.05em;
+}
+.callout[data-callout="panoramica"] .callout-title {
+  justify-content: center;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.85em;
+}
+.callout[data-callout="panoramica"] table {
+  margin: 0 auto;
+}
+
+/* ---------- Testo dell'esercizio ---------- */
+.esercizio .callout[data-callout="question"] {
+  font-size: 1.05em;
+  border-radius: 10px;
+}
+
+/* ---------- Etichette di esito (anche nelle tabelle) ---------- */
+.esercizio .esito {
+  font-weight: 700;
+  font-size: 0.85em;
+  padding: 0.1em 0.55em;
+  border-radius: 999px;
+  display: inline-block;
+  line-height: 1.5;
+}
+.callout[data-callout="sostanza"] .esito { font-size: 0.72em; font-weight: 600; }
+.esercizio .esito.ok         { color: var(--color-green);  background: rgba(var(--color-green-rgb), 0.15); }
+.esercizio .esito.errore     { color: var(--color-red);    background: rgba(var(--color-red-rgb), 0.15); }
+.esercizio .esito.incompleto { color: var(--color-orange); background: rgba(var(--color-orange-rgb), 0.15); }
+
+/* ---------- Soluzioni di riferimento ([!tip]): marrone invece di azzurro ---------- */
+.esercizio .callout[data-callout="tip"] {
+  --callout-color: 140, 98, 57;
+}
+.theme-dark .esercizio .callout[data-callout="tip"] {
+  --callout-color: 181, 136, 92;
+}
+
+/* ---------- [!todo] di default è blu: in marrone/ocra ---------- */
+.esercizio .callout[data-callout="todo"] {
+  --callout-color: 176, 125, 18;
+}
